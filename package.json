@@ -1,0 +1,9 @@
+{
+  "name": "beat-adam",
+  "version": "1.0.0",
+  "description": "A daily browser game. Find the lowest point in the fog before Adam, Momentum and SGD do.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "python3 -m http.server 8080", "test": "node --test test/*.test.js" }
+}

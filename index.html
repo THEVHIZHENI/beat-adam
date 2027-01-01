@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Adam</title>
+<meta name="description" content="Find the lowest point in the fog before the algorithm that trains neural networks does.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101c2c'/><path d='M4 9c6 0 6 15 12 15S22 9 28 9' fill='none' stroke='%23ffb627' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Beat Adam</h1>
+    <p id="intro">Somewhere in this fog is the lowest point. You have 15 moves and a torch. Adam, the algorithm that trains most neural networks, starts from the same spot.</p>
+  </header>
+
+  <section class="board">
+    <canvas id="map" width="720" height="720" tabindex="0" role="img" aria-label="Foggy map. Tap inside the dashed ring to move, or use the arrow keys."></canvas>
+    <div class="scale" aria-hidden="true"><span>low</span><i></i><span>high</span></div>
+  </section>
+
+  <section class="panel">
+    <dl class="stats">
+      <div><dt>Height now</dt><dd id="now"></dd></div>
+      <div><dt>Your lowest</dt><dd id="best"></dd></div>
+      <div><dt>Moves left</dt><dd id="left"></dd></div>
+    </dl>
+    <p id="hint" role="status"></p>
+    <ol id="ranks" hidden></ol>
+    <div class="actions">
+      <button id="share" hidden>Copy result</button>
+      <button id="practice">New practice map</button>
+      <a id="daily" href="./" hidden>Today's map</a>
+    </div>
+    <details>
+      <summary>What is going on here?</summary>
+      <p>Training a neural network means finding the lowest point on a landscape like this one, where height is how wrong the network is. Real ones have millions of dimensions. This has two, so you can see it.</p>
+      <p><b>SGD</b> always steps straight downhill. <b>Momentum</b> builds up speed, so it can roll through small dips. <b>Adam</b> also adjusts its step size in each direction.</p>
+      <p>They feel the exact slope under their feet but see nothing else. You see a small circle around you, but not the slope. Nobody may move further than the dashed ring, and everyone is scored on the lowest point they stood on.</p>
+    </details>
+  </section>
+</main>
+<footer><a href="https://github.com/THEVHIZHENI/beat-adam">Source code</a></footer>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
